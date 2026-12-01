@@ -1,6 +1,5 @@
 // নতুন স্ক্রিনগুলির বাংলা পাঠ (AI পার্সোনা, PDF রিপোর্ট, রিমাইন্ডার, গোপনীয়তা, পেমেন্ট, ভয়েস); bn.ts-এ `extra` হিসেবে যুক্ত।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'আজকের হস্তরেখা বিচারের সীমা পূর্ণ হয়েছে। অনুগ্রহ করে কাল আবার চেষ্টা করুন।',
     demoReading: 'এটি একটি নমুনা বিচার (ডেমো মোড, AI নেই)। আসল অ্যাপে AI হস্তরেখাবিদ আপনার হৃদয়, মস্তিষ্ক, জীবন ও ভাগ্য রেখা এবং হাতের পর্বতগুলির বর্ণনা দেয়, এবং ঐতিহ্য অনুযায়ী সেগুলি আপনার স্বভাব, সম্পর্ক ও কাজ সম্পর্কে কী ইঙ্গিত দেয় তা জানায়।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'এই উত্তরটি রিপোর্ট করুন',
+    intro: 'এই AI উত্তরে কী ভুল আছে আমাদের জানান। আমরা প্রতিটি রিপোর্ট পর্যালোচনা করি।',
+    reasons: {
+      harmful: 'আপত্তিকর, ক্ষতিকর বা ভয় দেখানো',
+      wrong: 'ভুল বা বিভ্রান্তিকর',
+      other: 'অন্য কিছু',
+    },
+    note: 'আরও বিবরণ (ঐচ্ছিক)',
+    send: 'রিপোর্ট পাঠান',
+    thanks: 'ধন্যবাদ। আমরা এই উত্তরটি পর্যালোচনা করব।',
+    failed: 'রিপোর্ট পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।',
+    close: 'বন্ধ করুন',
+  },
+  legal: {
+    source: 'ওপেন সোর্স (GNU AGPL v3): সোর্স কোড দেখুন',
+  },
 };
 
 export default extra;

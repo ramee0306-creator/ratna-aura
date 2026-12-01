@@ -1,6 +1,5 @@
 // অনৌবা স্ক্রীনশিংগী মৈতৈলোন্ পাউ (AI পার্সোনা, PDF রিপোর্ট, রিমাইন্ডর, প্রাইভেসি, পেমেন্ট, ভইস); mni.ts দা `extra` ওইনা হাপচিল্লি।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'নহাক্না ঙসিগী খুৎ য়েংবগী লিমিট ফাওখ্রে। হয়েং অমুক হোৎনবিয়ু।',
     demoReading: 'মসি খন্দোকপা পাংবা অমনি (ডেমো মোড, AI লৈতে)। অসলী এপতা, AI খুৎ য়েংবা মীনা নহাক্কী হৃদয়, মস্তিষ্ক, জীবন অমসুং ভাগ্য রেখাশিং অমসুং খুৎকী পর্বতশিং ফোংদোকই, অমসুং চৎনবী মতৌদা মখোয়না নহাক্কী মওং-মতৌ, মরি লৈনবা অমসুং থবককী মরমদা করি তাক্লিবগে হায়দোকই।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'উত্তর অসি রিপোর্ট তৌবিয়ু',
+    intro: 'AI গী উত্তর অসিদা করি অশোয়বা লৈবগে হায়বদু ঐখোয়দা তাকপিয়ু। ঐখোয়না রিপোর্ট খুদিংমক য়েংশিল্লি।',
+    reasons: {
+      harmful: 'ইকাইবা পীবা, অৱাবা পীবা নত্ত্রগা কিহনবা',
+      wrong: 'অশোয়বা নত্ত্রগা মিথিনহনবা',
+      other: 'অতোপ্পা কিহেক্তা',
+    },
+    note: 'অহেনবা ৱাফমশিং (পাম্বদি)',
+    send: 'রিপোর্ট সেন্দ তৌবা',
+    thanks: 'থাগৎচরি। ঐখোয়না উত্তর অসি য়েংশিনগনি।',
+    failed: 'রিপোর্ট সেন্দ তৌবা ঙমদ্রে। অমুক হন্না হোৎনবিয়ু।',
+    close: 'থিংবা',
+  },
+  legal: {
+    source: 'ওপন সোর্স (GNU AGPL v3): সোর্স কোড য়েংবিয়ু',
+  },
 };
 
 export default extra;

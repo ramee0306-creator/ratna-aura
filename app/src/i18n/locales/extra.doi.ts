@@ -1,6 +1,5 @@
 // नमियें स्क्रीनें दा डोगरी पाठ: AI पर्सोना, PDF रिपोर्ट, याद करवाना, निजता, भुगतान, अवाज़ (doi.ts च `extra` दे रूप च शामल)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'तुस अज्ज दी हस्त रेखा रीडिंगें दी हद्द तगर पुज्जी गेदे ओ। किरपा करियै कल फ्ही कोशश करो।',
     demoReading: 'एह् इक नमूना रीडिंग ऐ (डेमो मोड, कोई AI नेईं)। असली ऐप च, AI हस्त रेखा माहर तुंदे हत्थ दी दिल, दमाग, जीवन ते किस्मत दी रेखें ते पर्वतें दा ब्यौरा दिंदा ऐ, ते एह् बी जे परंपरा मताबक एह् तुंदे स्वभाव, रिश्तें ते कम्म बारै केह् दसदियां न।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'इस जवाब दी रिपोर्ट करो',
+    intro: 'असेंगी दस्सो जे इस AI जवाब च के गलत ऐ। अस हर रिपोर्ट दी जांच करदे आं।',
+    reasons: {
+      harmful: 'बुरा लग्गने आह्ला, नुकसानदेह जां डराने आह्ला',
+      wrong: 'गलत जां भरमाने आह्ला',
+      other: 'किश होर',
+    },
+    note: 'होर जानकारी (मर्ज़ी कन्नै)',
+    send: 'रिपोर्ट भेजो',
+    thanks: 'धन्नवाद। अस इस जवाब दी जांच करगे।',
+    failed: 'रिपोर्ट नेईं भेजी जाई सकी। किरपा करियै फ्ही कोशश करो।',
+    close: 'बंद करो',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड दिक्खो',
+  },
 };
 
 export default extra;

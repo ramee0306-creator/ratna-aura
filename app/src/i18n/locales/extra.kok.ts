@@ -1,6 +1,5 @@
 // AI पर्सोना, PDF अहवाल, याद, खाजगी धोरण, पयशे भरप आनी आवाजाचो कोंकणी (देवनागरी) मजकूर (kok.ts त `extra` म्हणून).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'आयच्या हस्तरेखा वाचनांची मर्यादा तुमी पुराय केल्या. उपकार करून फाल्यां परत यत्न करात.',
     demoReading: 'हें एक नमुन्याचें वाचन (डेमो मोड, AI ना). खऱ्या अ‍ॅपांत, AI हस्तरेखा वाचपी तुमची हृदय, मस्तक, आयुश्य आनी भाग्य रेखा आनी हाताचे पर्वत वर्णन करता, आनी परंपरे प्रमाण ते तुमच्या सभावा, नात्यां आनी कामा विशीं कितें सुचयतात तें सांगता.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ह्या जापाची तक्रार करात',
+    intro: 'ह्या AI जापांत कितें चूक आसा तें आमकां सांगात. दर एका तक्रारीची आमी तपासणी करतात.',
+    reasons: {
+      harmful: 'अपमानकारक, हानीकारक वा भियेवपी',
+      wrong: 'चूक वा दिशाभूल करपी',
+      other: 'आनीक कितेंय',
+    },
+    note: 'चड तपशील (जाय जाल्यार)',
+    send: 'तक्रार धाडात',
+    thanks: 'देव बरें करूं. आमी हो जाप तपासतले.',
+    failed: 'तक्रार धाडूंक जाली ना. उपकार करून परत यत्न करात.',
+    close: 'बंद करात',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड पळयात',
+  },
 };
 
 export default extra;

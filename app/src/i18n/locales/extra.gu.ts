@@ -1,6 +1,5 @@
 // નવી સ્ક્રીનોનો ગુજરાતી પાઠ: AI પર્સોના, PDF રિપોર્ટ, રિમાઇન્ડર, ગોપનીયતા, ચુકવણી, અવાજ (gu.ts માં `extra` તરીકે સામેલ).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'આજની હસ્તરેખા રીડિંગની મર્યાદા પૂરી થઈ ગઈ છે. કૃપા કરીને કાલે ફરી પ્રયાસ કરો.',
     demoReading: 'આ એક નમૂના રીડિંગ છે (ડેમો મોડ, AI નહીં). સાચી ઍપમાં AI હસ્તરેખા નિષ્ણાત તમારી હૃદય, મસ્તિષ્ક, જીવન અને ભાગ્ય રેખાઓ તથા હાથના પર્વતોનું વર્ણન કરે છે, અને પરંપરા મુજબ તે તમારા સ્વભાવ, સંબંધો અને કામ વિશે શું સૂચવે છે તે જણાવે છે.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'આ જવાબ રિપોર્ટ કરો',
+    intro: 'આ AI જવાબમાં શું ખોટું છે તે અમને જણાવો. અમે દરેક રિપોર્ટ તપાસીએ છીએ.',
+    reasons: {
+      harmful: 'અપમાનજનક, હાનિકારક અથવા ડરામણું',
+      wrong: 'ખોટું અથવા ગેરમાર્ગે દોરનારું',
+      other: 'બીજું કંઈક',
+    },
+    note: 'વધુ વિગતો (વૈકલ્પિક)',
+    send: 'રિપોર્ટ મોકલો',
+    thanks: 'આભાર. અમે આ જવાબ તપાસીશું.',
+    failed: 'રિપોર્ટ મોકલી શકાયો નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
+    close: 'બંધ કરો',
+  },
+  legal: {
+    source: 'ઓપન સોર્સ (GNU AGPL v3): સોર્સ કોડ જુઓ',
+  },
 };
 
 export default extra;

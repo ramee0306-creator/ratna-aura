@@ -1,6 +1,5 @@
 // AI पर्सोना, PDF रिपोर्ट, स्मरण, गोपनीयता, भुगतान आ आवाजक मैथिली पाठ (mai.ts मे `extra` रूप मे शामिल)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'आजुक हस्तरेखा रीडिंगक सीमा पूरा भऽ गेल अछि। कृपया काल्हि फेर सँ प्रयास करू।',
     demoReading: 'ई एकटा नमूना रीडिंग अछि (डेमो मोड, AI नहि)। असली ऐप मे AI हस्तरेखा-वाचक अहाँक हृदय, मस्तिष्क, जीवन आ भाग्य रेखा आ हाथक पर्वतक वर्णन करैत अछि, आ परंपरा अनुसार ई सभ अहाँक स्वभाव, संबंध आ काजक विषय मे की संकेत दैत अछि।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'एहि जवाबक रिपोर्ट करू',
+    intro: 'एहि AI जवाब मे की गलत अछि, से हमरा सभकेँ बताउ। हम सभ प्रत्येक रिपोर्टक जाँच करैत छी।',
+    reasons: {
+      harmful: 'अपमानजनक, हानिकारक वा डरावन',
+      wrong: 'गलत वा भ्रामक',
+      other: 'किछु आओर',
+    },
+    note: 'आओर विवरण (ऐच्छिक)',
+    send: 'रिपोर्ट पठाउ',
+    thanks: 'धन्यवाद। हम सभ एहि जवाबक जाँच करब।',
+    failed: 'रिपोर्ट नहि पठाओल जा सकल। कृपया फेर सँ प्रयास करू।',
+    close: 'बंद करू',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड देखू',
+  },
 };
 
 export default extra;

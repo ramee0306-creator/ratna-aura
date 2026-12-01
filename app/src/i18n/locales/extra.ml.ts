@@ -1,6 +1,5 @@
 // നാഴികക്കല്ല് 6–10-ൽ ചേർത്ത മലയാളം പാഠം (പെർസോണകൾ, റിപ്പോർട്ട്, ഓർമ്മപ്പെടുത്തൽ, സ്വകാര്യത, പേയ്മെന്റ്, ശബ്ദം).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'ഇന്നത്തെ കൈനോട്ട പരിധിയിൽ നിങ്ങൾ എത്തിക്കഴിഞ്ഞു. ദയവായി നാളെ വീണ്ടും ശ്രമിക്കുക.',
     demoReading: 'ഇതൊരു മാതൃകാ ഫലമാണ് (ഡെമോ മോഡ്, AI ഇല്ല). യഥാർത്ഥ ആപ്പിൽ, AI നിങ്ങളുടെ ഹൃദയരേഖ, ശിരോരേഖ, ആയുർരേഖ, ഭാഗ്യരേഖ എന്നിവയും കൈയിലെ പർവതങ്ങളും വിവരിച്ച്, അവ പരമ്പരാഗതമായി നിങ്ങളുടെ സ്വഭാവം, ബന്ധങ്ങൾ, ജോലി എന്നിവയെക്കുറിച്ച് എന്ത് സൂചിപ്പിക്കുന്നു എന്ന് പറയും.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ഈ ഉത്തരം റിപ്പോർട്ട് ചെയ്യുക',
+    intro: 'ഈ AI ഉത്തരത്തിൽ എന്താണ് തെറ്റെന്ന് ഞങ്ങളോട് പറയൂ. ഓരോ റിപ്പോർട്ടും ഞങ്ങൾ പരിശോധിക്കുന്നു.',
+    reasons: {
+      harmful: 'അധിക്ഷേപകരമോ ദോഷകരമോ ഭയപ്പെടുത്തുന്നതോ',
+      wrong: 'തെറ്റോ തെറ്റിദ്ധരിപ്പിക്കുന്നതോ',
+      other: 'മറ്റെന്തെങ്കിലും',
+    },
+    note: 'കൂടുതൽ വിവരങ്ങൾ (ഐച്ഛികം)',
+    send: 'റിപ്പോർട്ട് അയയ്ക്കുക',
+    thanks: 'നന്ദി. ഈ ഉത്തരം ഞങ്ങൾ പരിശോധിക്കും.',
+    failed: 'റിപ്പോർട്ട് അയയ്ക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.',
+    close: 'അടയ്ക്കുക',
+  },
+  legal: {
+    source: 'ഓപ്പൺ സോഴ്സ് (GNU AGPL v3): സോഴ്സ് കോഡ് കാണുക',
+  },
 };
 
 export default extra;

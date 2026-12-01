@@ -1,6 +1,5 @@
 // ತುಳು (ಕನ್ನಡ ಲಿಪಿ): ಪರ್ಸೋನಾ, ರಿಪೋರ್ಟ್, ರಿಮೈಂಡರ್, ಗೋಪ್ಯತೆ, ಪಾವತಿ, ಧ್ವನಿದ ಪಾಠ (tcy.ts ಡ್ `extra` ಆದ್ ಸೇರ್ದುಂಡು).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'ಇನಿತ ಹಸ್ತರೇಖೆ ಫಲೊಲೆನ ಮಿತಿ ಮುಟ್ಟ್ಂಡ್. ದಯಮಲ್ತ್ ಎಲ್ಲೆ ಪಿರ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.',
     demoReading: 'ಉಂದು ಒಂಜಿ ಮಾದರಿ ಫಲ (ಡೆಮೊ ಮೋಡ್, AI ಇಜ್ಜಿ). ನಿಜವಾಯಿನ ಆ್ಯಪ್‌ಡ್, AI ಈರೆನ ಹೃದಯ, ಮಸ್ತಿಷ್ಕ, ಆಯುಷ್ಯ ಬೊಕ್ಕ ಭಾಗ್ಯ ರೇಖೆಲೆನ್ ಬೊಕ್ಕ ಕೈದ ಪರ್ವತೊಲೆನ್ ವಿವರಿಸದ್, ಅವು ಸಂಪ್ರದಾಯ ಪ್ರಕಾರ ಈರೆನ ಸ್ವಭಾವ, ಸಂಬಂಧೊಲು ಬೊಕ್ಕ ಕೆಲಸದ ಬಗ್ಗೆ ದಾದ ಸೂಚನೆ ಕೊರ್ಪುಂಡು ಪಂಡ್ದ್ ಪನ್ಪುಂಡು.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ಈ ಉತ್ತರೊದ ಬಗ್ಗೆ ರಿಪೋರ್ಟ್ ಮಲ್ಪುಲೆ',
+    intro: 'ಈ AI ಉತ್ತರೊಡು ದಾದ ತಪ್ಪುಂಡು ಪಂಡ್ದ್ ಎಂಕುಲೆಗ್ ಪನ್ಲೆ. ಪ್ರತಿ ರಿಪೋರ್ಟನ್ಲಾ ಎಂಕುಲು ಪರಿಶೀಲನೆ ಮಲ್ಪುವ.',
+    reasons: {
+      harmful: 'ಅವಮಾನಕರ, ಹಾನಿಕರ ಅತ್ತಂಡ ಅಂಜಿಕೆ ಕೊರ್ಪುನ',
+      wrong: 'ತಪ್ಪು ಅತ್ತಂಡ ದಾರಿ ತಪ್ಪಾವುನ',
+      other: 'ಬೇತೆ ದಾದಾಂಡಲಾ',
+    },
+    note: 'ಇನ್ನಲಾ ವಿವರೊಲು (ಐಚ್ಛಿಕ)',
+    send: 'ರಿಪೋರ್ಟ್ ಕಡಪುಡುಲೆ',
+    thanks: 'ಧನ್ಯವಾದ. ಈ ಉತ್ತರೊನು ಎಂಕುಲು ಪರಿಶೀಲನೆ ಮಲ್ಪುವ.',
+    failed: 'ರಿಪೋರ್ಟ್ ಕಡಪುಡೆರೆ ಆಜಿ. ದಯಮಲ್ತ್ ಮತ್ತೊಂಜಿ ಸರ್ತಿ ಪ್ರಯತ್ನ ಮಲ್ಪುಲೆ.',
+    close: 'ಮುಚ್ಚುಲೆ',
+  },
+  legal: {
+    source: 'ಓಪನ್ ಸೋರ್ಸ್ (GNU AGPL v3): ಸೋರ್ಸ್ ಕೋಡ್ ತೂಲೆ',
+  },
 };
 
 export default extra;

@@ -1,6 +1,5 @@
 // ନୂଆ ସ୍କ୍ରିନଗୁଡ଼ିକର ଓଡ଼ିଆ ପାଠ (AI ପର୍ସୋନା, PDF ରିପୋର୍ଟ, ରିମାଇଣ୍ଡର, ଗୋପନୀୟତା, ପେମେଣ୍ଟ, ଭଏସ୍); or.ts ରେ `extra` ଭାବେ ଅନ୍ତର୍ଭୁକ୍ତ।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'ଆଜିର ହସ୍ତରେଖା ପଠନ ସୀମା ପୂରଣ ହୋଇଛି। ଦୟାକରି କାଲି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
     demoReading: 'ଏହା ଏକ ନମୁନା ପଠନ (ଡେମୋ ମୋଡ୍, AI ନାହିଁ)। ପ୍ରକୃତ ଆପ୍ ରେ AI ହସ୍ତରେଖା ବିଶେଷଜ୍ଞ ଆପଣଙ୍କ ହୃଦୟ, ମସ୍ତିଷ୍କ, ଜୀବନ ଓ ଭାଗ୍ୟ ରେଖା ଏବଂ ହାତର ପର୍ବତଗୁଡ଼ିକର ବର୍ଣ୍ଣନା କରେ, ଏବଂ ପରମ୍ପରା ଅନୁସାରେ ସେଗୁଡ଼ିକ ଆପଣଙ୍କ ସ୍ୱଭାବ, ସମ୍ପର୍କ ଓ କାମ ବିଷୟରେ କ’ଣ ସୂଚାଏ ତାହା କୁହେ।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ଏହି ଉତ୍ତର ବିଷୟରେ ରିପୋର୍ଟ କରନ୍ତୁ',
+    intro: 'ଏହି AI ଉତ୍ତରରେ କ’ଣ ଭୁଲ୍ ଅଛି ଆମକୁ କୁହନ୍ତୁ। ଆମେ ପ୍ରତ୍ୟେକ ରିପୋର୍ଟ ଯାଞ୍ଚ କରୁ।',
+    reasons: {
+      harmful: 'ଅପମାନଜନକ, କ୍ଷତିକାରକ କିମ୍ବା ଭୟଜନକ',
+      wrong: 'ଭୁଲ୍ କିମ୍ବା ବିଭ୍ରାନ୍ତିକର',
+      other: 'ଅନ୍ୟ କିଛି',
+    },
+    note: 'ଅଧିକ ବିବରଣୀ (ଇଚ୍ଛାଧୀନ)',
+    send: 'ରିପୋର୍ଟ ପଠାନ୍ତୁ',
+    thanks: 'ଧନ୍ୟବାଦ। ଆମେ ଏହି ଉତ୍ତରଟି ଯାଞ୍ଚ କରିବୁ।',
+    failed: 'ରିପୋର୍ଟ ପଠାଯାଇପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
+    close: 'ବନ୍ଦ କରନ୍ତୁ',
+  },
+  legal: {
+    source: 'ମୁକ୍ତ ଉତ୍ସ (GNU AGPL v3): ସୋର୍ସ କୋଡ୍ ଦେଖନ୍ତୁ',
+  },
 };
 
 export default extra;

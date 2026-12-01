@@ -1,6 +1,5 @@
 // मगही पाठ: पर्सोना, रिपोर्ट, रिमाइंडर, प्राइवेसी, भुगतान आउ आवाज (mag.ts में `extra` के रूप में शामिल)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'आज के हस्तरेखा रीडिंग के सीमा पूरा हो गेल। कृपा करके कल फिन कोसिस करथिन।',
     demoReading: 'ई एगो नमूना रीडिंग हइ (डेमो मोड, AI नञ्)। असली ऐप में AI हस्तरेखा पढ़े वाला अपने के दिल, दिमाग, जीवन आउ भाग्य रेखा आउ हाथ के पर्वत के बारे में बतावऽ हइ, आउ परंपरा के हिसाब से ई सब अपने के सुभाव, रिस्ता आउ काम के बारे में की इसारा करऽ हइ।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ई जवाब के रिपोर्ट करथिन',
+    intro: 'ई AI जवाब में का गलत हइ, हमनी के बतावथिन। हमनी हर रिपोर्ट के जाँच करऽ ही।',
+    reasons: {
+      harmful: 'अपमानजनक, नुकसानदेह या डरावना',
+      wrong: 'गलत या भरमावे वाला',
+      other: 'कुछ आउ',
+    },
+    note: 'आउ जानकारी (मरजी से)',
+    send: 'रिपोर्ट भेजऽ',
+    thanks: 'धन्यवाद। हमनी ई जवाब के जाँच करबइ।',
+    failed: 'रिपोर्ट नञ् भेजल जा सकल। कृपा करके फेर से कोसिस करथिन।',
+    close: 'बंद करऽ',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड देखथिन',
+  },
 };
 
 export default extra;

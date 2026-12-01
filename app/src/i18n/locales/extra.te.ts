@@ -1,6 +1,5 @@
 // మిలెస్టోన్ 6–10 లో చేర్చిన తెలుగు పాఠ్యం (పర్సనాలు, నివేదిక, రిమైండర్, గోప్యత, చెల్లింపులు, వాయిస్).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'ఈరోజు హస్తరేఖ పఠనాల పరిమితిని మీరు చేరుకున్నారు. దయచేసి రేపు మళ్లీ ప్రయత్నించండి.',
     demoReading: 'ఇది నమూనా పఠనం (డెమో మోడ్, AI లేదు). అసలు యాప్‌లో, AI మీ హృదయ, మస్తిష్క, ఆయుష్షు, భాగ్య రేఖలను, చేతిలోని పర్వతాలను వివరించి, అవి సంప్రదాయంగా మీ స్వభావం, సంబంధాలు, పని గురించి ఏమి సూచిస్తాయో చెబుతుంది.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ఈ సమాధానంపై ఫిర్యాదు చేయండి',
+    intro: 'ఈ AI సమాధానంలో ఏమి తప్పు ఉందో మాకు చెప్పండి. ప్రతి ఫిర్యాదునూ మేము పరిశీలిస్తాము.',
+    reasons: {
+      harmful: 'అభ్యంతరకరం, హానికరం లేదా భయపెట్టేది',
+      wrong: 'తప్పు లేదా తప్పుదారి పట్టించేది',
+      other: 'ఇంకేదైనా',
+    },
+    note: 'మరిన్ని వివరాలు (ఐచ్ఛికం)',
+    send: 'ఫిర్యాదు పంపండి',
+    thanks: 'ధన్యవాదాలు. ఈ సమాధానాన్ని మేము పరిశీలిస్తాము.',
+    failed: 'ఫిర్యాదు పంపలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.',
+    close: 'మూసివేయండి',
+  },
+  legal: {
+    source: 'ఓపెన్ సోర్స్ (GNU AGPL v3): సోర్స్ కోడ్ చూడండి',
+  },
 };
 
 export default extra;

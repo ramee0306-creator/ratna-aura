@@ -1,6 +1,5 @@
 // மைல்கல் 6–10-இல் சேர்க்கப்பட்ட தமிழ் உரை (பர்சனாக்கள், அறிக்கை, நினைவூட்டல், தனியுரிமை, பணம் செலுத்துதல், குரல்).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'இன்றைய கைரேகை பலன் வரம்பை எட்டிவிட்டீர்கள். நாளை மீண்டும் முயற்சிக்கவும்.',
     demoReading: 'இது ஒரு மாதிரிப் பலன் (டெமோ முறை, AI இல்லை). உண்மையான செயலியில், AI கைரேகை நிபுணர் உங்கள் இதய, புத்தி, ஆயுள், விதி ரேகைகளையும் கையின் மேடுகளையும் விவரித்து, அவை பாரம்பரியமாக உங்கள் இயல்பு, உறவுகள், வேலை பற்றி என்ன சொல்கின்றன என்பதை விளக்கும்.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'இந்தப் பதிலைப் பற்றிப் புகாரளி',
+    intro: 'இந்த AI பதிலில் என்ன தவறு என்று எங்களிடம் சொல்லுங்கள். ஒவ்வொரு புகாரையும் நாங்கள் பரிசீலிக்கிறோம்.',
+    reasons: {
+      harmful: 'புண்படுத்தும், தீங்கான அல்லது பயமுறுத்தும் பதில்',
+      wrong: 'தவறான அல்லது தவறாக வழிநடத்தும் பதில்',
+      other: 'வேறு ஏதாவது',
+    },
+    note: 'மேலும் விவரங்கள் (விருப்பத்தேர்வு)',
+    send: 'புகாரை அனுப்பு',
+    thanks: 'நன்றி. இந்தப் பதிலை நாங்கள் பரிசீலிப்போம்.',
+    failed: 'புகாரை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.',
+    close: 'மூடு',
+  },
+  legal: {
+    source: 'திறந்த மூலம் (GNU AGPL v3): மூலக் குறியீட்டைப் பார்',
+  },
 };
 
 export default extra;

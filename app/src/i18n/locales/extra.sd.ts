@@ -1,6 +1,5 @@
 // نون اسڪرينن (AI ڪردار، PDF رپورٽ، ياد ڏياريندڙ، رازداري، ادائگي، آواز) جو سنڌي متن (sd.ts ۾ `extra` طور شامل).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'اوهان اڄ جي هٿ جي ريڊنگن جي حد تائين پهچي ويا آهيو. مهرباني ڪري سڀاڻي ٻيهر ڪوشش ڪريو.',
     demoReading: 'هي هڪ نمونو ريڊنگ آهي (ڊيمو موڊ، ڪو AI ناهي). اصل ايپ ۾، AI دست شناس اوهان جي هٿ جي دل، دماغ، زندگي ۽ قسمت جي ليڪن ۽ اڀارن کي بيان ڪري ٿو، ۽ اهو به ته روايتي طور اهي اوهان جي طبيعت، رشتن ۽ ڪم بابت ڇا ٿا ڏيکارين.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'هن جواب جي رپورٽ ڪريو',
+    intro: 'اسان کي ٻڌايو ته هن AI جواب ۾ ڇا غلط آهي. اسين هر رپورٽ جو جائزو وٺون ٿا.',
+    reasons: {
+      harmful: 'توهين آميز، نقصانڪار يا ڊيڄاريندڙ',
+      wrong: 'غلط يا گمراهه ڪندڙ',
+      other: 'ٻيو ڪجهه',
+    },
+    note: 'وڌيڪ تفصيل (اختياري)',
+    send: 'رپورٽ موڪليو',
+    thanks: 'مهرباني. اسين هن جواب جو جائزو وٺنداسين.',
+    failed: 'رپورٽ موڪلي نه سگهياسين. مهرباني ڪري ٻيهر ڪوشش ڪريو.',
+    close: 'بند ڪريو',
+  },
+  legal: {
+    source: 'اوپن سورس (GNU AGPL v3): سورس ڪوڊ ڏسو',
+  },
 };
 
 export default extra;

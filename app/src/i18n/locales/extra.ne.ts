@@ -1,6 +1,5 @@
 // AI पर्सोना, PDF रिपोर्ट, रिमाइन्डर, गोपनीयता, भुक्तानी र आवाजको नेपाली पाठ (ne.ts मा `extra` को रूपमा समावेश)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'तपाईं आजको हस्तरेखा हेराइको सीमामा पुग्नुभयो। कृपया भोलि फेरि प्रयास गर्नुहोस्।',
     demoReading: 'यो नमुना हेराइ हो (डेमो मोड, AI छैन)। वास्तविक एपमा, AI हस्तरेखा विशेषज्ञले तपाईंको हातको हृदय, मस्तिष्क, जीवन र भाग्य रेखा तथा पर्वतहरूको वर्णन गर्छ, र परम्परागत रूपमा तिनले तपाईंको स्वभाव, सम्बन्ध र कामबारे के सङ्केत गर्छन् भन्ने पनि बताउँछ।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'यो जवाफबारे रिपोर्ट गर्नुहोस्',
+    intro: 'यो AI जवाफमा के गलत छ, हामीलाई भन्नुहोस्। हामी हरेक रिपोर्ट जाँच गर्छौं।',
+    reasons: {
+      harmful: 'अपमानजनक, हानिकारक वा डरलाग्दो',
+      wrong: 'गलत वा भ्रामक',
+      other: 'अरू केही',
+    },
+    note: 'थप विवरण (ऐच्छिक)',
+    send: 'रिपोर्ट पठाउनुहोस्',
+    thanks: 'धन्यवाद। हामी यो जवाफ जाँच गर्नेछौं।',
+    failed: 'रिपोर्ट पठाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।',
+    close: 'बन्द गर्नुहोस्',
+  },
+  legal: {
+    source: 'खुला स्रोत (GNU AGPL v3): स्रोत कोड हेर्नुहोस्',
+  },
 };
 
 export default extra;

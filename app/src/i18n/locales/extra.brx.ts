@@ -1,6 +1,5 @@
 // बर\' (बड़ो) राव: पार्सोना, रिपोर्ट, रिमाइन्डार, प्राइभेसि, पेमेन्ट आरो आवाजनि बर\' (brx.ts-आव `extra` महरै हाबनाय)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'नोंथाङआ दिनैनि हस्तरेखा नायनायनि सीमायाव सौहोबाय। अननानै गाबोन फिन नाजा।',
     demoReading: 'बेयो मोनसे नमुना नायनाय (डेमो मोड, AI गैया)। आसल एपआव, AI हस्तरेखा नायग्राया नोंथाङनि हृदय, मस्तिष्क, जीवन आरो भाग्य रेखा आरो आखाइनि पर्वतफोरखौ बेखेवना होयो, आरो पारम्परिक बादियै बेफोरआ नोंथाङनि आखु, सोमोन्दो आरो खामानिनि सोमोन्दै मा इंगित होयो बेखौबो बुंयो।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'बे फिननायखौ रिपोर्ट खालाम',
+    intro: 'बे AI-नि फिननायआव मा भुल दं, जोंनो खिथा। जों मोनफ्रोम रिपोर्टखौ नाययो।',
+    reasons: {
+      harmful: 'गाज्रि, खहा होग्रा एबा गिनाय होग्रा',
+      wrong: 'भुल एबा भुल लामा दिन्थिग्रा',
+      other: 'गुबुन मोनसे',
+    },
+    note: 'बांसिन बिबुंथि (लुबैयोब्ला)',
+    send: 'रिपोर्ट पाठाय',
+    thanks: 'सावगारि। जों बे फिननायखौ नायगोन।',
+    failed: 'रिपोर्ट पाठायनो हायाखै। अननानै फिन नाजा।',
+    close: 'बन्द खालाम',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड नाय',
+  },
 };
 
 export default extra;

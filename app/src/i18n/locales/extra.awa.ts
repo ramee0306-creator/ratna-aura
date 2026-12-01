@@ -1,6 +1,5 @@
 // नए स्क्रीन (AI पर्सोना, PDF रिपोर्ट, याद दिलावै वाला, निजता, भुगतान, आवाज) कै अवधी पाठ (awa.ts मा `extra` के रूप मा सामिल)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'आज कै हस्तरेखा रीडिंग कै सीमा पूरी होइ गई। कृपा करिके काल्हि फिर कोसिस करैं।',
     demoReading: 'इ एक नमूना रीडिंग अहै (डेमो मोड, AI नाहीं)। असली ऐप मा AI हस्तरेखा बाँचै वाला आपकै दिल, दिमाग, जीवन अउर भाग्य रेखा अउर हाथ कै परबत के बारे मा बतावत है, अउर परंपरा के हिसाब से इ सब आपके सुभाव, रिस्ता अउर काम के बारे मा का इसारा करत हैं।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'इ जवाब कै रिपोर्ट करैं',
+    intro: 'हमका बतावैं कि इ AI जवाब मा का गलत अहै। हम हर रिपोर्ट कै जाँच करित है।',
+    reasons: {
+      harmful: 'बुरा लागै वाला, नुकसान करै वाला या डेरवावै वाला',
+      wrong: 'गलत या भरमावै वाला',
+      other: 'कुछ अउर',
+    },
+    note: 'अउर जानकारी (मरजी होय तौ)',
+    send: 'रिपोर्ट भेजैं',
+    thanks: 'धन्यबाद। हम इ जवाब कै जाँच करब।',
+    failed: 'रिपोर्ट नाहीं भेजी जाइ सकी। कृपा करिके फिर कोसिस करैं।',
+    close: 'बंद करैं',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड देखैं',
+  },
 };
 
 export default extra;

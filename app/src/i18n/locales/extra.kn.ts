@@ -1,6 +1,5 @@
 // ಮೈಲಿಗಲ್ಲು 6–10 ರಲ್ಲಿ ಸೇರಿಸಿದ ಕನ್ನಡ ಪಠ್ಯ (ಪರ್ಸೋನಾಗಳು, ವರದಿ, ರಿಮೈಂಡರ್, ಗೋಪ್ಯತೆ, ಪಾವತಿ, ಧ್ವನಿ).
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'ಇಂದಿನ ಹಸ್ತರೇಖೆ ವಿಶ್ಲೇಷಣೆಗಳ ಮಿತಿಯನ್ನು ನೀವು ತಲುಪಿದ್ದೀರಿ. ದಯವಿಟ್ಟು ನಾಳೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
     demoReading: 'ಇದು ಮಾದರಿ ವಿಶ್ಲೇಷಣೆ (ಡೆಮೊ ಮೋಡ್, AI ಇಲ್ಲ). ನಿಜವಾದ ಆ್ಯಪ್‌ನಲ್ಲಿ, AI ನಿಮ್ಮ ಹೃದಯ, ಮಸ್ತಿಷ್ಕ, ಆಯುಷ್ಯ ಮತ್ತು ಭಾಗ್ಯ ರೇಖೆಗಳನ್ನು ಹಾಗೂ ಕೈಯ ಪರ್ವತಗಳನ್ನು ವಿವರಿಸಿ, ಅವು ಸಂಪ್ರದಾಯದ ಪ್ರಕಾರ ನಿಮ್ಮ ಸ್ವಭಾವ, ಸಂಬಂಧಗಳು ಮತ್ತು ಕೆಲಸದ ಬಗ್ಗೆ ಏನು ಸೂಚಿಸುತ್ತವೆ ಎಂದು ಹೇಳುತ್ತದೆ.',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ಈ ಉತ್ತರವನ್ನು ವರದಿ ಮಾಡಿ',
+    intro: 'ಈ AI ಉತ್ತರದಲ್ಲಿ ಏನು ತಪ್ಪಾಗಿದೆ ಎಂದು ನಮಗೆ ತಿಳಿಸಿ. ನಾವು ಪ್ರತಿಯೊಂದು ವರದಿಯನ್ನೂ ಪರಿಶೀಲಿಸುತ್ತೇವೆ.',
+    reasons: {
+      harmful: 'ಅವಮಾನಕರ, ಹಾನಿಕಾರಕ ಅಥವಾ ಭಯ ಹುಟ್ಟಿಸುವಂಥದ್ದು',
+      wrong: 'ತಪ್ಪು ಅಥವಾ ದಾರಿತಪ್ಪಿಸುವಂಥದ್ದು',
+      other: 'ಬೇರೆ ಏನಾದರೂ',
+    },
+    note: 'ಹೆಚ್ಚಿನ ವಿವರಗಳು (ಐಚ್ಛಿಕ)',
+    send: 'ವರದಿ ಕಳುಹಿಸಿ',
+    thanks: 'ಧನ್ಯವಾದಗಳು. ನಾವು ಈ ಉತ್ತರವನ್ನು ಪರಿಶೀಲಿಸುತ್ತೇವೆ.',
+    failed: 'ವರದಿಯನ್ನು ಕಳುಹಿಸಲು ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+    close: 'ಮುಚ್ಚಿ',
+  },
+  legal: {
+    source: 'ಓಪನ್ ಸೋರ್ಸ್ (GNU AGPL v3): ಮೂಲ ಕೋಡ್ ನೋಡಿ',
+  },
 };
 
 export default extra;

@@ -1,6 +1,5 @@
 // نئی اسکرینوں (AI کردار، PDF رپورٹ، یاد دہانی، رازداری، ادائیگی، آواز) کا اردو متن (ur.ts میں `extra` کے طور پر شامل)۔
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'آپ آج کی ہاتھ کی ریڈنگز کی حد تک پہنچ گئے ہیں۔ براہِ کرم کل دوبارہ کوشش کریں۔',
     demoReading: 'یہ ایک نمونہ ریڈنگ ہے (ڈیمو موڈ، کوئی AI نہیں)۔ اصل ایپ میں AI دست شناس آپ کے ہاتھ کی دل، دماغ، زندگی اور قسمت کی لکیروں اور ابھاروں کو بیان کرتا ہے، اور یہ بھی کہ روایتی طور پر یہ آپ کے مزاج، رشتوں اور کام کے بارے میں کیا اشارہ دیتے ہیں۔',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'اس جواب کی رپورٹ کریں',
+    intro: 'ہمیں بتائیں کہ اس AI جواب میں کیا غلط ہے۔ ہم ہر رپورٹ کا جائزہ لیتے ہیں۔',
+    reasons: {
+      harmful: 'توہین آمیز، نقصان دہ یا خوفناک',
+      wrong: 'غلط یا گمراہ کن',
+      other: 'کچھ اور',
+    },
+    note: 'مزید تفصیل (اختیاری)',
+    send: 'رپورٹ بھیجیں',
+    thanks: 'شکریہ۔ ہم اس جواب کا جائزہ لیں گے۔',
+    failed: 'رپورٹ نہیں بھیجی جا سکی۔ براہِ کرم دوبارہ کوشش کریں۔',
+    close: 'بند کریں',
+  },
+  legal: {
+    source: 'اوپن سورس (GNU AGPL v3): سورس کوڈ دیکھیں',
+  },
 };
 
 export default extra;

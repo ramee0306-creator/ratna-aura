@@ -1,6 +1,5 @@
 // نٔوِ سکرینَن (AI کردار، PDF رپورٹ، یاد دہانی، رازداری، ادائیگی، آواز) ہُند کٲشُر متن (ks.ts مَنٛز `extra` ہِنٛدِ طور شٲمِل)۔
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'توٚہؠ چھِو اَزٕچ ہست ریکھا ریڈنگن ہٕنٛزِ حدِ تام واتِمٕتۍ۔ مہربٲنی کٔرِتھ پگاہ دوبارٕ کوشش کٔرِو۔',
     demoReading: 'یہِ چھےٚ اَکھ نمونہٕ ریڈنگ (ڈیمو موڈ، کانٛہہ AI نہٕ)۔ اصلی ایپس مَنٛز چھُ AI ہست ریکھا ماہِر تُہٕنٛدِس اَتھس مَنٛز دِلٕچ، دماغٕچ، زِندگی ہٕنٛز تہٕ قِسمتٕچ لکیرٕ تہٕ اُبھار بیان کران، تہٕ یہِ تہِ زِ روایتی طور کیاہ چھِ یِم تُہٕنٛدِس مِزاجس، رِشتَن تہٕ کامہِ مُتعلِق اِشارٕ دِوان۔',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'یہِ جواب رپورٹ کٔرِو',
+    intro: 'وَنِیو اَسہِ کہِ یَتھ AI جوابس مَنٛز کیا چھُ غلط۔ اَسۍ چھِ پرٛتھ رپورٹ وُچھان۔',
+    reasons: {
+      harmful: 'بےٚ عزتی وول، نُقصان دِنہٕ وول یا کھوژناوَن وول',
+      wrong: 'غلط یا گُمراہ کرن وول',
+      other: 'بیٚیہِ کینٛہہ',
+    },
+    note: 'مزید تفصیل (اختیٲری)',
+    send: 'رپورٹ رَوانہٕ کٔرِو',
+    thanks: 'شُکریہ۔ اَسۍ وُچھو یہِ جواب۔',
+    failed: 'رپورٹ ہیچ نہٕ رَوانہٕ گژھتھ۔ مہربٲنی کٔرِتھ دوبارٕ کوشش کٔرِو۔',
+    close: 'بنٛد کٔرِو',
+  },
+  legal: {
+    source: 'اوپن سورس (GNU AGPL v3): سورس کوڈ وُچھِو',
+  },
 };
 
 export default extra;

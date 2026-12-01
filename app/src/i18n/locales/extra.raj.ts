@@ -1,6 +1,5 @@
 // नूंवी स्क्रीनां रो राजस्थानी पाठ: AI पर्सोना, PDF रिपोर्ट, याद दिरावण, निजता, भुगतान, आवाज (raj.ts में `extra` रै रूप में सामिल)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'आज री हस्तरेखा रीडिंग री सीमा पूरी होयगी। कृपा करर काल फेर कोसीस करो।',
     demoReading: 'आ एक नमूना रीडिंग है (डेमो मोड, AI कोनी)। असली ऐप में AI हस्तरेखा बांचणियो आपरी हिरदै, मगज, जीवन अर भाग्य री रेखावां अर हाथ रा परबतां रो बखाण करै, अर परंपरा मुजब ऐ आपरै सुभाव, रिस्तां अर काम बाबत कांई इसारो करै।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'इण जवाब री रिपोर्ट करो',
+    intro: 'म्हांनै बताओ कै इण AI जवाब में कांई गलत है। म्हे हर रिपोर्ट नै जांचां।',
+    reasons: {
+      harmful: 'अपमान वाळो, नुकसान वाळो या डरावणो',
+      wrong: 'गलत या भरमावणो',
+      other: 'कीं और',
+    },
+    note: 'और जाणकारी (मरजी सूं)',
+    send: 'रिपोर्ट भेजो',
+    thanks: 'धन्यवाद। म्हे इण जवाब नै जांचांला।',
+    failed: 'रिपोर्ट कोनी भेज सक्या। कृपा करर फेर कोसीस करो।',
+    close: 'बंद करो',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड देखो',
+  },
 };
 
 export default extra;

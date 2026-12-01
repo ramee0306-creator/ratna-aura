@@ -1,6 +1,5 @@
 // ਨਵੀਆਂ ਸਕ੍ਰੀਨਾਂ ਦਾ ਪੰਜਾਬੀ ਪਾਠ: AI ਪਰਸੋਨਾ, PDF ਰਿਪੋਰਟ, ਰਿਮਾਈਂਡਰ, ਪਰਦੇਦਾਰੀ, ਭੁਗਤਾਨ, ਆਵਾਜ਼ (pa.ts ਵਿੱਚ `extra` ਵਜੋਂ ਸ਼ਾਮਲ)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'ਅੱਜ ਦੀਆਂ ਹਸਤ ਰੇਖਾ ਰੀਡਿੰਗਾਂ ਦੀ ਹੱਦ ਪੂਰੀ ਹੋ ਗਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੱਲ੍ਹ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
     demoReading: 'ਇਹ ਇੱਕ ਨਮੂਨਾ ਰੀਡਿੰਗ ਹੈ (ਡੈਮੋ ਮੋਡ, AI ਨਹੀਂ)। ਅਸਲ ਐਪ ਵਿੱਚ AI ਹਸਤ ਰੇਖਾ ਮਾਹਿਰ ਤੁਹਾਡੀਆਂ ਦਿਲ, ਦਿਮਾਗ਼, ਜੀਵਨ ਅਤੇ ਭਾਗ ਰੇਖਾਵਾਂ ਅਤੇ ਹੱਥ ਦੇ ਪਰਬਤਾਂ ਦਾ ਵਰਣਨ ਕਰਦਾ ਹੈ, ਅਤੇ ਦੱਸਦਾ ਹੈ ਕਿ ਰਵਾਇਤ ਅਨੁਸਾਰ ਇਹ ਤੁਹਾਡੇ ਸੁਭਾਅ, ਰਿਸ਼ਤਿਆਂ ਅਤੇ ਕੰਮ ਬਾਰੇ ਕੀ ਸੰਕੇਤ ਦਿੰਦੇ ਹਨ।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ਇਸ ਜਵਾਬ ਦੀ ਰਿਪੋਰਟ ਕਰੋ',
+    intro: 'ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਇਸ AI ਜਵਾਬ ਵਿੱਚ ਕੀ ਗ਼ਲਤ ਹੈ। ਅਸੀਂ ਹਰ ਰਿਪੋਰਟ ਦੀ ਜਾਂਚ ਕਰਦੇ ਹਾਂ।',
+    reasons: {
+      harmful: 'ਅਪਮਾਨਜਨਕ, ਨੁਕਸਾਨਦੇਹ ਜਾਂ ਡਰਾਉਣਾ',
+      wrong: 'ਗ਼ਲਤ ਜਾਂ ਗੁਮਰਾਹ ਕਰਨ ਵਾਲਾ',
+      other: 'ਕੁਝ ਹੋਰ',
+    },
+    note: 'ਹੋਰ ਵੇਰਵੇ (ਵਿਕਲਪਿਕ)',
+    send: 'ਰਿਪੋਰਟ ਭੇਜੋ',
+    thanks: 'ਧੰਨਵਾਦ। ਅਸੀਂ ਇਸ ਜਵਾਬ ਦੀ ਜਾਂਚ ਕਰਾਂਗੇ।',
+    failed: 'ਰਿਪੋਰਟ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+    close: 'ਬੰਦ ਕਰੋ',
+  },
+  legal: {
+    source: 'ਓਪਨ ਸੋਰਸ (GNU AGPL v3): ਸੋਰਸ ਕੋਡ ਵੇਖੋ',
+  },
 };
 
 export default extra;

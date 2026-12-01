@@ -1,6 +1,5 @@
 // छत्तीसगढ़ी पाठ: पर्सोना, रिपोर्ट, रिमाइंडर, प्राइवेसी, भुगतान अउ आवाज (hne.ts मं `extra` के रूप मं शामिल)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'आज के हस्तरेखा रीडिंग के सीमा पूरा होगे। कृपया काली फेर कोसिस करव।',
     demoReading: 'ए एक नमूना रीडिंग हे (डेमो मोड, AI नइ)। असली ऐप मं AI हस्तरेखा पढ़इया आपके हिरदे, दिमाग, जीवन अउ भाग्य रेखा अउ हाथ के पर्वत के बारे मं बताथे, अउ परंपरा के मुताबिक ए मन आपके सुभाव, रिस्ता अउ काम के बारे मं का इसारा करथें।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'ए जवाब के रिपोर्ट करव',
+    intro: 'हमन ल बताव कि ए AI जवाब मं का गलत हे। हमन हर रिपोर्ट ल जाँचथन।',
+    reasons: {
+      harmful: 'बुरा लगइया, नुकसान करइया या डरवइया',
+      wrong: 'गलत या भरमइया',
+      other: 'कुछु अउ',
+    },
+    note: 'अउ जानकारी (मन होय त)',
+    send: 'रिपोर्ट भेजव',
+    thanks: 'धन्यवाद। हमन ए जवाब ल जाँचबो।',
+    failed: 'रिपोर्ट नइ भेजे जा सकिस। कृपया फेर कोसिस करव।',
+    close: 'बंद करव',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड देखव',
+  },
 };
 
 export default extra;

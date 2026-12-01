@@ -1,6 +1,5 @@
 // नया स्क्रीन (AI पर्सोना, PDF रिपोर्ट, याद दिलावे वाला, प्राइवेसी, भुगतान, आवाज) के भोजपुरी पाठ (bho.ts में `extra` के रूप में शामिल)।
 import type extraEn from './extra.en';
-import extraEnglish from './extra.en'; // TODO: translate flag + legal (remove this line when done)
 
 type DeepStringRecord<T> = { [K in keyof T]: T[K] extends string ? string : DeepStringRecord<T[K]> };
 
@@ -207,8 +206,23 @@ const extra: DeepStringRecord<typeof extraEn> = {
     limit: 'आज के हस्तरेखा रीडिंग के सीमा पूरा हो गइल बा। कृपा करके काल्ह फेर से कोशिश करीं।',
     demoReading: 'ई एगो नमूना रीडिंग ह (डेमो मोड, AI ना)। असली ऐप में AI हस्तरेखा पढ़े वाला रउरा दिल, दिमाग, जीवन आ भाग्य रेखा आ हाथ के पर्वत के बारे में बतावेला, आ परंपरा के हिसाब से ई रउरा सुभाव, रिश्ता आ काम के बारे में का इशारा करेला।',
   },
-  flag: extraEnglish.flag, // TODO: translate
-  legal: extraEnglish.legal, // TODO: translate
+  flag: {
+    title: 'एह जवाब के रिपोर्ट करीं',
+    intro: 'हमनी के बताईं कि एह AI जवाब में का गलत बा। हमनी हर रिपोर्ट के जाँच करेनी।',
+    reasons: {
+      harmful: 'बुरा लागे वाला, नुकसान करे वाला भा डेरवावे वाला',
+      wrong: 'गलत भा भरमावे वाला',
+      other: 'कुछ अउरी',
+    },
+    note: 'अउरी जानकारी (मरजी से)',
+    send: 'रिपोर्ट भेजीं',
+    thanks: 'धन्यवाद। हमनी एह जवाब के जाँच करब।',
+    failed: 'रिपोर्ट ना भेजाइल। कृपा करके फेर से कोशिश करीं।',
+    close: 'बंद करीं',
+  },
+  legal: {
+    source: 'ओपन सोर्स (GNU AGPL v3): सोर्स कोड देखीं',
+  },
 };
 
 export default extra;
