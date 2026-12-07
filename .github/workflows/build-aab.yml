@@ -22,7 +22,7 @@ env:
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_CKtaMD3h3I-O_1MbvXg3AA_nkjndLDv
   EXPO_PUBLIC_DEMO_MODE: '0'
   EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: ${{ vars.REVENUECAT_ANDROID_KEY }}
-  # Every upload to Google Play needs a higher version code: use this workflow's run number (+100).
+  # Every upload to Google Play needs a higher version code: use this workflow's run number × 100 (run 3 → 300).
   ANDROID_VERSION_CODE: ${{ github.run_number }}00
 
 jobs:
