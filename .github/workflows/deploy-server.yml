@@ -50,9 +50,11 @@ jobs:
       # Copy the kundli logic and the Swiss Ephemeris engine into supabase/functions.
       - run: npm run sync-shared
 
+      # Pinned: Supabase CLI 3.x changed how --password works with migration commands (deploy #18 failed with
+      # "--password only applies to a linked project"). Move to 3.x only together with updated commands below.
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.122.1
 
       - name: Link the project
         run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
