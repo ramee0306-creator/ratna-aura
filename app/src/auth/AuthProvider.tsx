@@ -7,6 +7,7 @@ import { isDemoMode, isSupabaseConfigured, supabase } from '@/lib/supabase';
 import { clearUserData } from '@/lib/user-storage';
 
 import { clearPendingConsent, CURRENT_CONSENT_VERSION, getPendingConsent, savePendingConsent } from './consent';
+import { finishOAuthSignIn, waitForSession } from './oauth';
 import { formatIndianMobile } from './phone';
 
 WebBrowser.maybeCompleteAuthSession();
@@ -149,12 +150,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     if (error) throw error;
     const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
-    if (result.type !== 'success') return 'cancelled';
+    if (result.type !== 'success') {
+      // On some Android phones the return link opens the app's auth/callback screen instead, which finishes the
+      // login there; only call it cancelled if no session shows up.
+      return (await waitForSession(5000)) ? 'success' : 'cancelled';
+    }
     const params = Linking.parse(result.url).queryParams ?? {};
     if (typeof params.error_description === 'string') throw new Error(params.error_description);
     if (typeof params.code !== 'string') throw new Error('Google sign-in did not return a code');
-    const exchange = await supabase.auth.exchangeCodeForSession(params.code);
-    if (exchange.error) throw exchange.error;
+    await finishOAuthSignIn(params.code);
     return 'success';
   }, [demoSignIn]);
 
