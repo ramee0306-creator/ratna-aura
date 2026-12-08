@@ -14,7 +14,22 @@ export type AdminStats = {
   creditsSpent7d: number;
 };
 export type AiReport = { id: string; feature: string; reason: string; note: string | null; createdAt: string; text: string };
-export type AdminData = { stats: AdminStats; settings: Record<string, unknown>; costUsd7d: number; reports: AiReport[] };
+export type WebPayment = {
+  id: string;
+  amountInr: number;
+  name: string | null;
+  contact: string | null;
+  status: 'credited' | 'unmatched' | 'unknown_amount';
+  credits: number | null;
+  createdAt: string;
+};
+export type AdminData = {
+  stats: AdminStats;
+  settings: Record<string, unknown>;
+  costUsd7d: number;
+  reports: AiReport[];
+  webPayments?: WebPayment[];
+};
 
 async function call<T>(method: 'GET' | 'POST', body?: object): Promise<T> {
   const { data, error } = await supabase.functions.invoke('admin', { method, body });

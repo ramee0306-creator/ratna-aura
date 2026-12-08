@@ -38,6 +38,27 @@ async function recentReports() {
   );
 }
 
+type WebPaymentRow = { id: string; amount_inr: number; name: string | null; email: string | null; phone: string | null; status: string; credits: number | null; created_at: string };
+
+/** The 20 latest website (Earlycaves) payments, so unmatched ones can be credited by hand. */
+async function recentWebPayments() {
+  const { data, error } = await admin()
+    .from('web_payments')
+    .select('id, amount_inr, name, email, phone, status, credits, created_at')
+    .order('created_at', { ascending: false })
+    .limit(20);
+  if (error) throw error;
+  return (data as WebPaymentRow[]).map((p) => ({
+    id: p.id,
+    amountInr: Number(p.amount_inr),
+    name: p.name,
+    contact: p.email ?? (p.phone ? `+${p.phone}` : null),
+    status: p.status,
+    credits: p.credits,
+    createdAt: p.created_at,
+  }));
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
@@ -52,7 +73,13 @@ Deno.serve(async (req) => {
       const { data: stats, error } = await db.rpc('admin_stats');
       if (error) throw error;
       const usage = (stats?.aiUsage7d ?? []) as { model: string | null; inputTokens: number; outputTokens: number }[];
-      return json({ stats, settings: await settings(), costUsd7d: estimateCostUsd(usage), reports: await recentReports() });
+      return json({
+        stats,
+        settings: await settings(),
+        costUsd7d: estimateCostUsd(usage),
+        reports: await recentReports(),
+        webPayments: await recentWebPayments(),
+      });
     }
     if (req.method !== 'POST') return errorResponse(405, 'Method not allowed');
 

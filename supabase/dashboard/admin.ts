@@ -4,6 +4,81 @@
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
 import { createClient, type SupabaseClient, type User } from 'npm:@supabase/supabase-js@2';
 
+// ---- _shared/earlycaves.ts ----
+// Understanding Earlycaves payment notifications (webhooks). No network here, so it can be tested.
+// Earlycaves sends { status, utrNo, amountPaid, phoneNumber, email, name, ...page link query parameters }.
+
+type WebPack = { amountInr: number; credits: number };
+
+type EarlycavesPayment =
+  | {
+      kind: 'payment';
+      reference: string;
+      amountInr: number;
+      credits: number | null;
+      email: string | null;
+      phone: string | null;
+      name: string | null;
+    }
+  | { kind: 'ignore'; reason: string };
+
+const str = (v: unknown, max: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
+
+/** A 10-digit Indian mobile (with or without +91 / 0) as Supabase stores phones: "91" + 10 digits. */
+function indianPhoneDigits(v: unknown): string | null {
+  if (typeof v !== 'string' && typeof v !== 'number') return null;
+  let d = String(v).replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+  else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+  return /^[6-9]\d{9}$/.test(d) ? `91${d}` : null;
+}
+
+/** Well-formed packs from app_settings.web_packs. */
+function cleanWebPacks(value: unknown): WebPack[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter(
+    (p): p is WebPack =>
+      !!p && typeof p.amountInr === 'number' && p.amountInr > 0 && Number.isInteger(p.credits) && p.credits > 0 && p.credits <= 10000,
+  );
+}
+
+function earlycavesPayment(body: unknown, packs: WebPack[]): EarlycavesPayment {
+  if (!body || typeof body !== 'object') return { kind: 'ignore', reason: 'no body' };
+  const b = body as Record<string, unknown>;
+  if (String(b.status ?? '').toLowerCase() !== 'success') return { kind: 'ignore', reason: `status ${String(b.status)}` };
+  const reference = str(b.utrNo, 100) ?? str(b.utr, 100) ?? str(b.orderId, 100);
+  if (!reference) return { kind: 'ignore', reason: 'no payment reference' };
+  const amountInr = Number(b.amountPaid ?? b.amount);
+  if (!Number.isFinite(amountInr) || amountInr <= 0) return { kind: 'ignore', reason: 'no amount' };
+  const pack = packs.find((p) => Math.abs(p.amountInr - amountInr) < 0.5);
+  const email = str(b.email, 320)?.toLowerCase() ?? null;
+  return {
+    kind: 'payment',
+    reference,
+    amountInr: Math.round(amountInr * 100) / 100,
+    credits: pack ? pack.credits : null,
+    email: email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null,
+    phone: indianPhoneDigits(b.phoneNumber ?? b.phone),
+    name: str(b.name, 200),
+  };
+}
+
+/**
+ * Earlycaves' "Webhook key" — where it travels is not documented, so it is accepted from the URL (?key=…, which we
+ * set ourselves in the webhook URL), a header, or the body. Any one exact match is enough.
+ */
+function webhookKeyMatches(candidates: (string | null | undefined)[], secret: string | undefined): boolean {
+  if (!secret || secret.length < 20) return false;
+  return candidates.some((c) => typeof c === 'string' && sameText(c.replace(/^Bearer\s+/i, '').trim(), secret));
+}
+
+function sameText(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 // ---- _shared/subscriptions.ts ----
 // Premium subscription plans and RevenueCat subscription events. No network here, so it can be tested.
 // Docs: https://www.revenuecat.com/docs/integrations/webhooks/event-types-and-fields
@@ -154,6 +229,7 @@ const EDITABLE: Record<string, Check> = {
   feature_prices: (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(cleanPrices(v)).length === Object.keys(v).length && Object.keys(v).every((k) => (FEATURES as readonly string[]).includes(k)),
   premium_includes_tools: (v) => typeof v === 'boolean',
   credit_packs: (v) => Array.isArray(v) && v.length >= 1 && v.length <= 6 && v.every(isPack) && new Set(v.map((p) => p.id)).size === v.length,
+  web_packs: (v) => Array.isArray(v) && v.length >= 1 && v.length <= 10 && cleanWebPacks(v).length === v.length,
 };
 
 const validSetting = (key: unknown, value: unknown): key is string =>
@@ -465,6 +541,27 @@ async function recentReports() {
   );
 }
 
+type WebPaymentRow = { id: string; amount_inr: number; name: string | null; email: string | null; phone: string | null; status: string; credits: number | null; created_at: string };
+
+/** The 20 latest website (Earlycaves) payments, so unmatched ones can be credited by hand. */
+async function recentWebPayments() {
+  const { data, error } = await admin()
+    .from('web_payments')
+    .select('id, amount_inr, name, email, phone, status, credits, created_at')
+    .order('created_at', { ascending: false })
+    .limit(20);
+  if (error) throw error;
+  return (data as WebPaymentRow[]).map((p) => ({
+    id: p.id,
+    amountInr: Number(p.amount_inr),
+    name: p.name,
+    contact: p.email ?? (p.phone ? `+${p.phone}` : null),
+    status: p.status,
+    credits: p.credits,
+    createdAt: p.created_at,
+  }));
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
@@ -479,7 +576,13 @@ Deno.serve(async (req) => {
       const { data: stats, error } = await db.rpc('admin_stats');
       if (error) throw error;
       const usage = (stats?.aiUsage7d ?? []) as { model: string | null; inputTokens: number; outputTokens: number }[];
-      return json({ stats, settings: await settings(), costUsd7d: estimateCostUsd(usage), reports: await recentReports() });
+      return json({
+        stats,
+        settings: await settings(),
+        costUsd7d: estimateCostUsd(usage),
+        reports: await recentReports(),
+        webPayments: await recentWebPayments(),
+      });
     }
     if (req.method !== 'POST') return errorResponse(405, 'Method not allowed');
 

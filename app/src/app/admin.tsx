@@ -179,6 +179,28 @@ export default function AdminScreen() {
             ))}
           </Card>
 
+          <AppText variant="overline">Website payments (Earlycaves, latest 20)</AppText>
+          <Card style={styles.card}>
+            {(data.webPayments ?? []).length === 0 ? <AppText variant="caption">No website payments yet.</AppText> : null}
+            {(data.webPayments ?? []).map((p) => (
+              <View key={p.id} style={styles.report}>
+                <AppText variant="label">
+                  {new Date(p.createdAt).toLocaleString('en-IN')} · ₹{p.amountInr} · {p.credits ?? '?'} credits
+                </AppText>
+                <AppText variant="caption">
+                  {p.name ?? 'No name'} · {p.contact ?? 'no e-mail or phone'}
+                </AppText>
+                <AppText variant="caption" style={p.status === 'credited' ? undefined : styles.warn}>
+                  {p.status === 'credited'
+                    ? 'Credits added automatically'
+                    : p.status === 'unmatched'
+                      ? 'No account found: ask the buyer for their login, then use Gift credits below'
+                      : 'Amount matches no pack: check the payment, then use Gift credits below'}
+                </AppText>
+              </View>
+            ))}
+          </Card>
+
           <AppText variant="overline">Gift credits</AppText>
           <Card style={styles.card}>
             <TextField label="User's e-mail or phone (+91…)" value={contact} onChangeText={setContact} autoCapitalize="none" />
@@ -211,4 +233,5 @@ const styles = StyleSheet.create({
   digits: { fontVariant: ['lining-nums'] },
   price: { width: 44, textAlign: 'center' },
   report: { gap: 2, borderTopWidth: 1, borderColor: colors.border, paddingTop: spacing.sm },
+  warn: { color: colors.danger },
 });

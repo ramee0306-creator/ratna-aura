@@ -1,5 +1,6 @@
 // Which settings the admin panel may change, and how each value is checked.
 
+import { cleanWebPacks } from './earlycaves.ts';
 import { cleanPlans } from './subscriptions.ts';
 import { cleanPrices, FEATURES } from './unlocks.ts';
 
@@ -39,6 +40,7 @@ export const EDITABLE: Record<string, Check> = {
   feature_prices: (v) => !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(cleanPrices(v)).length === Object.keys(v).length && Object.keys(v).every((k) => (FEATURES as readonly string[]).includes(k)),
   premium_includes_tools: (v) => typeof v === 'boolean',
   credit_packs: (v) => Array.isArray(v) && v.length >= 1 && v.length <= 6 && v.every(isPack) && new Set(v.map((p) => p.id)).size === v.length,
+  web_packs: (v) => Array.isArray(v) && v.length >= 1 && v.length <= 10 && cleanWebPacks(v).length === v.length,
 };
 
 export const validSetting = (key: unknown, value: unknown): key is string =>
