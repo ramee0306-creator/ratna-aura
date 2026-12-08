@@ -13,7 +13,7 @@ import { Button } from '@/components/Button';
 import { Notice } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
 import { TextField } from '@/components/TextField';
-import { isDemoMode, isSupabaseConfigured } from '@/lib/supabase';
+import { isDemoMode, isSupabaseConfigured, phoneLoginEnabled } from '@/lib/supabase';
 import { colors, spacing } from '@/theme';
 
 export default function LoginScreen() {
@@ -65,34 +65,45 @@ export default function LoginScreen() {
   return (
     <Screen>
       <BackHeader title={t('login.title')} />
-      <AppText variant="caption" style={styles.sub}>
-        {t('login.subtitle')}
-      </AppText>
+      {phoneLoginEnabled ? (
+        <AppText variant="caption" style={styles.sub}>
+          {t('login.subtitle')}
+        </AppText>
+      ) : null}
       {!serverReady ? <Notice tone="info" text={t('login.notConfigured')} /> : null}
 
-      <View style={styles.form}>
-        <TextField
-          label={t('login.phoneLabel')}
-          placeholder={t('login.phonePlaceholder')}
-          keyboardType="phone-pad"
-          autoComplete="tel"
-          textContentType="telephoneNumber"
-          maxLength={16}
-          value={phone}
-          onChangeText={setPhone}
-          onSubmitEditing={onSendOtp}
-          prefix={<AppText variant="bodyStrong" style={styles.prefix}>+91</AppText>}
-        />
-        {error ? <Notice text={error} /> : null}
-        <Button title={t('login.sendOtp')} onPress={onSendOtp} loading={busy === 'otp'} disabled={!serverReady || !!busy} />
-      </View>
+      {phoneLoginEnabled ? (
+        <>
+          <View style={styles.form}>
+            <TextField
+              label={t('login.phoneLabel')}
+              placeholder={t('login.phonePlaceholder')}
+              keyboardType="phone-pad"
+              autoComplete="tel"
+              textContentType="telephoneNumber"
+              maxLength={16}
+              value={phone}
+              onChangeText={setPhone}
+              onSubmitEditing={onSendOtp}
+              prefix={
+                <AppText variant="bodyStrong" style={styles.prefix}>
+                  +91
+                </AppText>
+              }
+            />
+            {error ? <Notice text={error} /> : null}
+            <Button title={t('login.sendOtp')} onPress={onSendOtp} loading={busy === 'otp'} disabled={!serverReady || !!busy} />
+          </View>
 
-      <View style={styles.dividerRow}>
-        <View style={styles.divider} />
-        <AppText variant="caption">{t('login.or')}</AppText>
-        <View style={styles.divider} />
-      </View>
+          <View style={styles.dividerRow}>
+            <View style={styles.divider} />
+            <AppText variant="caption">{t('login.or')}</AppText>
+            <View style={styles.divider} />
+          </View>
+        </>
+      ) : null}
 
+      {!phoneLoginEnabled && error ? <Notice text={error} /> : null}
       <Button
         title={t('login.google')}
         variant="outline"

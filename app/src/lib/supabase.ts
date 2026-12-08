@@ -20,6 +20,11 @@ export const isDemoMode = !isSupabaseConfigured && process.env.EXPO_PUBLIC_DEMO_
 /** The demo build used to make the Play Store screenshots hides the demo banners and notices. */
 export const isStoreScreenshots = isDemoMode && process.env.EXPO_PUBLIC_STORE_SCREENSHOTS === '1';
 export const showDemoNotices = isDemoMode && !isStoreScreenshots;
+/**
+ * Mobile-number (OTP) sign-in needs an SMS provider on the server (Supabase → Phone, DLT-registered in India).
+ * Until that exists, builds leave it off and offer Google sign-in only: set the GitHub variable PHONE_LOGIN=1 to show it.
+ */
+export const phoneLoginEnabled = isDemoMode || process.env.EXPO_PUBLIC_PHONE_LOGIN === '1';
 
 export const supabase = createClient(url || 'https://not-configured.invalid', publishableKey || 'not-configured', {
   auth: {

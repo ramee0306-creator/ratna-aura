@@ -19,6 +19,8 @@ env:
   EXPO_PUBLIC_DEMO_MODE: '0'
   # Optional: RevenueCat's public Android key (repository variable) turns on Google Play purchases.
   EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: ${{ vars.REVENUECAT_ANDROID_KEY }}
+  # Mobile-number sign-in stays hidden until an SMS provider is set up in Supabase (then set the variable PHONE_LOGIN=1).
+  EXPO_PUBLIC_PHONE_LOGIN: ${{ vars.PHONE_LOGIN }}
 
 jobs:
   apk:

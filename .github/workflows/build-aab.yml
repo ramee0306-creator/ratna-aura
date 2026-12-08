@@ -22,6 +22,8 @@ env:
   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_CKtaMD3h3I-O_1MbvXg3AA_nkjndLDv
   EXPO_PUBLIC_DEMO_MODE: '0'
   EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: ${{ vars.REVENUECAT_ANDROID_KEY }}
+  # Mobile-number sign-in stays hidden until an SMS provider is set up in Supabase (then set the variable PHONE_LOGIN=1).
+  EXPO_PUBLIC_PHONE_LOGIN: ${{ vars.PHONE_LOGIN }}
   # Every upload to Google Play needs a higher version code: use this workflow's run number × 100 (run 3 → 300).
   ANDROID_VERSION_CODE: ${{ github.run_number }}00
 

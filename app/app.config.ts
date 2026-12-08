@@ -7,7 +7,7 @@ const config: ExpoConfig = {
   name: brand.appName,
   slug: brand.slug,
   owner: undefined,
-  version: '1.1.0',
+  version: '1.1.1',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
   scheme: brand.scheme,
