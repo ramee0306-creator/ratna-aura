@@ -223,6 +223,10 @@ const extra: DeepStringRecord<typeof extraEn> = {
   legal: {
     source: 'ওপন সোর্স (GNU AGPL v3): সোর্স কোড য়েংবিয়ু',
   },
+  otp: {
+    whatsappNote: 'নহাক্কী সাইন-ইন কোড অসি ঐখোয়না WhatsApp তা থাগনি।',
+    whatsappHint: 'WhatsApp হাংদোকপিয়ু: কোড অসি Ratna Aura দগী লাকপা মেসেজ অমদা লাক্কনি।',
+  },
 };
 
 export default extra;

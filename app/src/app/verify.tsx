@@ -54,7 +54,7 @@ export default function VerifyScreen() {
     <Screen>
       <BackHeader title={t('verify.title')} />
       <AppText variant="caption" style={styles.sub}>
-        {t('verify.sentTo', { phone: formatIndianMobile(phone) })}
+        {t('verify.sentTo', { phone: formatIndianMobile(phone) })} {t('extra.otp.whatsappHint')}
       </AppText>
       <View style={styles.form}>
         <TextField

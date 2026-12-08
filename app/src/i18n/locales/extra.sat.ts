@@ -223,6 +223,10 @@ const extra: DeepStringRecord<typeof extraEn> = {
   legal: {
     source: 'ᱚᱯᱮᱱ ᱥᱚᱨᱥ (GNU AGPL v3): ᱥᱚᱨᱥ ᱠᱳᱰ ᱧᱮᱞ ᱢᱮ',
   },
+  otp: {
+    whatsappNote: 'ᱟᱞᱮ ᱟᱢᱟᱜ ᱞᱚᱜᱤᱱ ᱠᱳᱰ WhatsApp ᱨᱮ ᱪᱷᱚᱵᱟ᱾',
+    whatsappHint: 'WhatsApp ᱠᱷᱩᱞᱟᱹ ᱢᱮ: ᱠᱳᱰ ᱫᱚ Ratna Aura ᱠᱷᱚᱱ ᱢᱤᱫ ᱵᱟᱨᱛᱟ ᱨᱮ ᱦᱤᱡᱩᱜ ᱟ᱾',
+  },
 };
 
 export default extra;

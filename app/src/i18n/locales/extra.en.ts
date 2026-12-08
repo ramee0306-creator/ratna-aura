@@ -219,6 +219,10 @@ const extra = {
   legal: {
     source: 'Open source (GNU AGPL v3): view the source code',
   },
+  otp: {
+    whatsappNote: 'We will send your sign-in code on WhatsApp.',
+    whatsappHint: 'Open WhatsApp: the code comes in a message from Ratna Aura.',
+  },
 };
 
 export default extra;

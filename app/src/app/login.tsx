@@ -91,6 +91,7 @@ export default function LoginScreen() {
                 </AppText>
               }
             />
+            <AppText variant="caption">{t('extra.otp.whatsappNote')}</AppText>
             {error ? <Notice text={error} /> : null}
             <Button title={t('login.sendOtp')} onPress={onSendOtp} loading={busy === 'otp'} disabled={!serverReady || !!busy} />
           </View>

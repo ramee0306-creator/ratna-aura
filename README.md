@@ -294,7 +294,9 @@ A QR code appears. Open **Expo Go** on your phone and scan it (phone and compute
 6. **Deploy the server functions:** `npx supabase functions deploy`
 7. **Turn on sign-in methods** (Authentication → Sign In / Providers):
    - **Google:** needs a free "OAuth client" from Google Cloud Console (https://console.cloud.google.com → APIs & Services → Credentials → Create credentials → OAuth client ID → *Web application*; add the redirect URL Supabase shows you). Paste the Client ID and Secret into Supabase.
-   - **Phone:** needs an SMS provider (e.g. Twilio Verify, or MSG91 through Supabase's "Send SMS hook"). In India, SMS senders must be **DLT-registered** (this takes a few days and costs a small fee). While waiting, add **test phone numbers with fixed OTPs** on the same Phone settings page.
+   - **Phone:** codes are sent on **WhatsApp** by the `send-otp` function (Supabase's "Send SMS hook"; no DLT
+     registration needed). Full steps: [`docs/whatsapp-otp-setup.md`](docs/whatsapp-otp-setup.md). The app shows the
+     mobile-number option only in builds made with the GitHub variable `PHONE_LOGIN=1`.
 8. **Allow the app's return links** (Authentication → URL Configuration → Redirect URLs): add
    `ratnaaura://**` and `exp://**`.
 

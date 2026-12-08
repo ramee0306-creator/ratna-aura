@@ -223,6 +223,10 @@ const extra: DeepStringRecord<typeof extraEn> = {
   legal: {
     source: 'திறந்த மூலம் (GNU AGPL v3): மூலக் குறியீட்டைப் பார்',
   },
+  otp: {
+    whatsappNote: 'உங்கள் உள்நுழைவுக் குறியீட்டை WhatsApp-இல் அனுப்புவோம்.',
+    whatsappHint: 'WhatsApp-ஐத் திறக்கவும்: Ratna Aura-விடமிருந்து வரும் செய்தியில் குறியீடு இருக்கும்.',
+  },
 };
 
 export default extra;

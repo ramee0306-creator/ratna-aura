@@ -223,6 +223,10 @@ const extra: DeepStringRecord<typeof extraEn> = {
   legal: {
     source: 'मुक्तस्रोतः (GNU AGPL v3): स्रोतसङ्केतं पश्यतु',
   },
+  otp: {
+    whatsappNote: 'वयं भवतः प्रवेशकूटं WhatsApp-द्वारा प्रेषयिष्यामः।',
+    whatsappHint: 'WhatsApp उद्घाटयतु: कूटं Ratna Aura-तः एकस्मिन् सन्देशे आगमिष्यति।',
+  },
 };
 
 export default extra;

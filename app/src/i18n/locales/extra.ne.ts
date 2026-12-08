@@ -223,6 +223,10 @@ const extra: DeepStringRecord<typeof extraEn> = {
   legal: {
     source: 'खुला स्रोत (GNU AGPL v3): स्रोत कोड हेर्नुहोस्',
   },
+  otp: {
+    whatsappNote: 'हामी तपाईंको साइन-इन कोड WhatsApp मा पठाउनेछौं।',
+    whatsappHint: 'WhatsApp खोल्नुहोस्: Ratna Aura बाट आएको सन्देशमा कोड हुनेछ।',
+  },
 };
 
 export default extra;

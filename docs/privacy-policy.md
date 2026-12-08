@@ -59,14 +59,15 @@ that process it on our behalf, under contracts that require them to protect it:
   card, UPI or bank details; Google Play handles the payment.
 - **RevenueCat** — confirms Google Play purchases and subscriptions to our server (only your account id and the
   purchase details).
-- **SMS provider** — sends one-time passwords, once phone sign-in is switched on (only your mobile number).
+- **Meta (WhatsApp)** — delivers your one-time sign-in code by WhatsApp when you sign in with your mobile number
+  (only your mobile number and the code).
 
 We may also disclose data when Indian law requires it (for example, a valid order of a court or government
 authority), or to protect the rights, safety and security of our users and the app.
 
 ## 6. Transfers outside India
-Your account data is stored in India. AI requests are processed by Anthropic in the United States, and some Google
-and RevenueCat services may process data outside India. These transfers are allowed under the DPDP Act (to
+Your account data is stored in India. AI requests are processed by Anthropic in the United States, and some Google,
+RevenueCat and Meta (WhatsApp) services may process data outside India. These transfers are allowed under the DPDP Act (to
 countries not restricted by the Government of India) and are protected by the providers' contracts and encryption
 in transit.
 
