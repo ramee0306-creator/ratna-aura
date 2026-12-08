@@ -44,7 +44,9 @@ report any AI answer with the flag next to it; we review reports. If you are in 
 ## 6. Prices, credits, paid tools and Premium
 - **Prices** are shown in Indian Rupees (₹), **including applicable taxes (GST)**, before you pay. Each paid tool
   shows its price on its tile and screen before payment.
-- **Payments** are made through **Google Play**, under Google Play's terms. We never see your card, UPI or bank details.
+- **Payments** inside the app are made through **Google Play**, under Google Play's terms. Credit packs can also be
+  bought on our website payment page (hosted by Earlycaves); credits bought there are added to the account you name
+  within 24 hours (see the Refund & Cancellation Policy, section 6). We never see your card, UPI or bank details.
 - **Credits** are bought in packs and used for Ask AI questions, AI astrologers and paid tools. Credits have **no cash
   value**, cannot be transferred, sold or exchanged, and do not expire while your account exists.
 - **Paid tools.** One payment unlocks a specific result for good — for example one person's kundli, one couple's

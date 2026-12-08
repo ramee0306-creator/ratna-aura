@@ -3,8 +3,9 @@
 **Effective date:** [fill in on publishing] · **Publisher:** Raksha, Mumbai, Maharashtra, India ·
 **Contact:** velqorasupport99@gmail.com
 
-All purchases in Ratna Aura (credit packs and the Premium subscription) are digital and are made through
-**Google Play**. This policy explains when you can get a refund and how to cancel. It is part of our Terms of Use.
+All purchases for Ratna Aura (credit packs and the Premium subscription) are digital. Inside the app they are made
+through **Google Play**. Credit packs can also be bought on our **website payment page** (hosted by Earlycaves);
+see section 6. This policy explains when you can get a refund and how to cancel. It is part of our Terms of Use.
 
 ## 1. Automatic protections (no request needed)
 - **AI answer failed:** if an Ask AI question or a paid AI astrologer message cannot be answered because of a
@@ -46,10 +47,21 @@ subscription — please cancel it in Google Play first.
 ## 5. How to request a refund or raise a complaint
 E-mail **velqorasupport99@gmail.com** with:
 - the e-mail address or mobile number of your Ratna Aura account;
-- the Google Play **order number** (it starts with "GPA.", and is in your Google Play receipt e-mail);
+- the Google Play **order number** (it starts with "GPA.", and is in your Google Play receipt e-mail), or the receipt
+  of your website payment;
 - what went wrong.
 
 We acknowledge your request within **48 hours** and decide within **7 working days**. Approved refunds are made to
 your original payment method through Google Play, usually within **5–10 working days**, depending on your bank.
+
+## 6. Purchases on our website payment page
+- When you buy credits on our website payment page, enter the **mobile number or Gmail address you use to sign in to
+  Ratna Aura**. We add the credits to that account within **24 hours** and confirm by e-mail.
+- If we cannot find an account for the login you entered, we contact you; if it cannot be resolved, we refund you in
+  full.
+- If the credits are not added within 24 hours, or you were charged twice, write to us (section 5) with your payment
+  receipt; we fix it or refund you to your original payment method within **7 working days**.
+- Credits bought on the website follow the same rules as section 2: credits already used are not refundable, and
+  unused credits have no cash value except where the law requires.
 
 **Grievance Officer:** Raksha · velqorasupport99@gmail.com · Mumbai, Maharashtra, India

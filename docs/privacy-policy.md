@@ -59,6 +59,8 @@ that process it on our behalf, under contracts that require them to protect it:
   card, UPI or bank details; Google Play handles the payment.
 - **RevenueCat** — confirms Google Play purchases and subscriptions to our server (only your account id and the
   purchase details).
+- **Earlycaves** — runs our website payment page if you buy credits there (your name, e-mail or phone, the login you
+  enter, and the payment details; card and UPI details are handled by its payment gateway, not by us).
 - **Meta (WhatsApp)** — delivers your one-time sign-in code by WhatsApp when you sign in with your mobile number
   (only your mobile number and the code).
 
